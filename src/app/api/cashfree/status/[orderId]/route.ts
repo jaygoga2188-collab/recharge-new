@@ -1,32 +1,39 @@
 import { NextResponse } from "next/server";
-import { getCashfreePaymentLink } from "@/payments/cashfree/cashfree-client";
+import { getCashfreeOrder } from "@/payments/cashfree/cashfree-client";
+import { getPlan } from "@/lib/plans";
 import type { OperatorId } from "@/lib/plans";
 
-const operators = new Set<OperatorId>(["jio", "airtel", "vi", "bsnl"]);
+const orderPattern = /^re_(jio|airtel|vi|bsnl)_(\d{10})_(.+)_([a-f0-9]{8})$/i;
 
 export async function GET(_request: Request, { params }: { params: Promise<{ orderId: string }> }) {
   try {
     const { orderId } = await params;
-    if (!/^recharge_[a-f0-9]{16,32}$/i.test(orderId)) {
-      return NextResponse.json({ error: "Invalid order ID" }, { status: 400 });
-    }
+    const match = orderPattern.exec(orderId);
+    if (!match) return NextResponse.json({ error: "Invalid order ID" }, { status: 400 });
 
-    const payment = await getCashfreePaymentLink(orderId);
-    const cashfreeStatus = String(payment.link_status || "").toUpperCase();
-    const operatorValue = payment.link_notes?.operator as OperatorId | undefined;
+    const operator = match[1].toLowerCase() as OperatorId;
+    const mobile = match[2];
+    const planId = match[3];
+    const plan = getPlan(planId);
+    if (!plan) return NextResponse.json({ error: "Recharge plan not found" }, { status: 404 });
+
+    const order = await getCashfreeOrder(orderId);
+    const cashfreeStatus = String(order.order_status || "").toUpperCase();
+    const orderAmount = Number(order.order_amount || 0);
+    if (orderAmount !== plan.price) throw new Error("Cashfree order amount mismatch");
     const state = cashfreeStatus === "PAID"
       ? "PAID"
-      : ["EXPIRED", "CANCELLED"].includes(cashfreeStatus) ? "FAILED" : "PENDING";
+      : ["EXPIRED", "TERMINATED", "CANCELLED"].includes(cashfreeStatus) ? "FAILED" : "PENDING";
 
     return NextResponse.json({
       orderId,
       cashfreeStatus,
       state,
-      amount: Number(payment.link_amount || 0),
-      amountPaid: Number(payment.link_amount_paid || 0),
-      mobile: payment.link_notes?.mobile || payment.customer_details?.customer_phone || "",
-      operator: operatorValue && operators.has(operatorValue) ? operatorValue : "jio",
-      planId: payment.link_notes?.plan_id || "",
+      amount: orderAmount,
+      amountPaid: cashfreeStatus === "PAID" ? orderAmount : 0,
+      mobile,
+      operator,
+      planId,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Payment status verify nahi ho saka";

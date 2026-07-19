@@ -6,7 +6,7 @@ export function getCashfreeConfig() {
   const mode = (process.env.CASHFREE_MODE || "TEST").trim().toUpperCase() as CashfreeMode;
   const appId = process.env.CASHFREE_APP_ID?.trim() || "";
   const secretKey = process.env.CASHFREE_SECRET_KEY?.trim() || "";
-  const apiVersion = process.env.CASHFREE_API_VERSION?.trim() || "2025-01-01";
+  const apiVersion = "2022-01-01";
   const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
 
   if (mode !== "TEST" && mode !== "PROD") {

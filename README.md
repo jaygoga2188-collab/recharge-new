@@ -1,6 +1,6 @@
 # Recharge New
 
-Mobile recharge website with Cashfree hosted Payment Links. Website Next.js App Router par bani hai aur Vercel par frontend + serverless API dono chal sakte hain.
+Mobile recharge website with Cashfree Orders API hosted checkout. Website Next.js App Router par bani hai aur Vercel par frontend + serverless API dono chal sakte hain.
 
 ## Payment flow
 
@@ -8,10 +8,10 @@ Mobile recharge website with Cashfree hosted Payment Links. Website Next.js App 
 2. Customer recharge plan select karta hai.
 3. Browser sirf `mobile`, `operator` aur `planId` server ko bhejta hai.
 4. Server `src/lib/plans.ts` se plan aur amount verify karta hai.
-5. Server Cashfree `POST /pg/links` API se hosted payment link banata hai.
-6. Browser Cashfree ke `link_url` par redirect hota hai.
-7. Return ke baad website server-side `GET /pg/links/{link_id}` se status verify karti hai.
-8. Recharge sirf Cashfree status `PAID` hone par verified dikhaya jata hai.
+5. Server Cashfree `POST /pg/orders` API version `2022-01-01` se order banata hai.
+6. Browser response ke `payment_link` par redirect hota hai.
+7. Return ke baad website server-side `GET /pg/orders/{order_id}` se status verify karti hai.
+8. Recharge sirf `order_status === "PAID"` aur verified amount match hone par successful dikhaya jata hai.
 
 Frontend amount trusted nahi hai. Cashfree App ID aur Secret Key sirf server-side environment variables se read hote hain.
 
@@ -25,7 +25,6 @@ NEXT_PUBLIC_SUPPORT_EMAIL=support@your-domain.com
 CASHFREE_MODE=TEST
 CASHFREE_APP_ID=your-test-app-id
 CASHFREE_SECRET_KEY=your-test-secret-key
-CASHFREE_API_VERSION=2025-01-01
 ```
 
 Phir:
@@ -68,7 +67,7 @@ TEST base URL: `https://sandbox.cashfree.com/pg`
 
 PROD base URL: `https://api.cashfree.com/pg`
 
-Current supported Payment Links API `link_url` return karti hai. Legacy API version ko domain or compliance requirements bypass karne ke liye use nahi kiya gaya hai.
+Orders API version `2022-01-01` ka create-order response `payment_link` return karta hai. Browser Cashfree JS SDK use nahi karta; customer Cashfree ke hosted checkout page par redirect hota hai.
 
 ## Plans and pricing
 
