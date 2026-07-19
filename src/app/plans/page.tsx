@@ -52,6 +52,17 @@ function PlansContent() {
 
   const countdown = useMemo(() => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`, [seconds]);
 
+  const startPayment = (plan: RechargePlan) => {
+    setSelectedPlan(plan);
+    const checkoutUrl = `/checkout?mobile=${encodeURIComponent(mobile)}&operator=${encodeURIComponent(operator)}&planId=${encodeURIComponent(plan.id)}`;
+    const browserWindow = window.open(checkoutUrl, "_blank");
+    if (browserWindow) {
+      browserWindow.opener = null;
+    } else {
+      window.location.assign(checkoutUrl);
+    }
+  };
+
   if (loading) return <AppShell><LoadingSkeleton stage={stage} /></AppShell>;
 
   return (
@@ -72,11 +83,11 @@ function PlansContent() {
       <div className="amazing-title"><strong>│ 🔥 Amazing Offers</strong><span>Limited Time</span></div>
 
       <div className="plans-grid">
-        {items.map((plan) => <RechargePlanCard key={plan.id} plan={plan} onSelect={setSelectedPlan} />)}
+        {items.map((plan) => <RechargePlanCard key={plan.id} plan={plan} onSelect={startPayment} />)}
       </div>
 
       {items.length === 0 && <div className="plans-error"><h2>Plans are taking longer to load</h2><button className="primary-button" onClick={() => location.reload()}>Try again</button></div>}
-      <CashfreePaymentLauncher plan={selectedPlan} mobile={mobile} operator={operator} onClose={() => setSelectedPlan(null)} />
+      <CashfreePaymentLauncher plan={selectedPlan} onClose={() => setSelectedPlan(null)} />
       <div className="desktop-plan-note">Recharge for +91 {formatPhone(mobile)} • {operatorLabels[operator]} prepaid</div>
     </AppShell>
   );

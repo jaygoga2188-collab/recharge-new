@@ -281,8 +281,16 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 
 /* Cashfree hosted checkout launch and verified payment status */
 .launch-layer { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(72,23,125,.28); backdrop-filter: blur(8px); }
-.launch-card { width: min(100%, 350px); border: 1px solid var(--border); border-radius: 18px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--surface); text-align: center; box-shadow: 0 24px 65px rgba(72,23,125,.2); }
+.launch-card { position: relative; width: min(100%, 350px); border: 1px solid var(--border); border-radius: 18px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--surface); text-align: center; box-shadow: 0 24px 65px rgba(72,23,125,.2); }
 .launch-card h2 { margin: 2px 0 0; font-size: 19px; }.launch-card p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }.launch-card .primary-button { margin-top: 9px; }
+.launch-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--text-secondary); }
+.launch-ready-icon { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.launch-demo-badge { margin: 2px 0; border: 1px solid #d7b5e8; border-radius: 999px; padding: 5px 9px; background: #faf1ff; color: #7b309f; font-size: 9px; font-weight: 850; letter-spacing: .3px; }
+.launch-external { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; text-decoration: none; }
+.launch-copy { margin-top: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.launch-help { color: var(--text-secondary); font-size: 9px; line-height: 1.45; }
+.browser-redirect-page { min-height: 100dvh; padding: 22vh 24px 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.browser-redirect-page h1 { max-width: 330px; margin: 8px 0 0; font-size: 23px; line-height: 1.25; }.browser-redirect-page p { max-width: 330px; margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }.browser-redirect-page small { margin-top: auto; color: var(--text-secondary); font-size: 9px; }.browser-redirect-page .primary-button { max-width: 330px; margin-top: 8px; }
 .fallback-secondary { width: 100%; height: 48px; margin-top: 9px; border: 1px solid var(--primary); border-radius: 9px; background: transparent; color: var(--primary); font-size: 13px; font-weight: 800; }
 .payment-page-loader { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 12px; color: #d92cff; }.payment-page-loader p { color: #c0c4cd; font-size: 12px; }
 .direct-status-content { padding: 32px 18px 42px; display: flex; flex-direction: column; align-items: center; text-align: center; }
