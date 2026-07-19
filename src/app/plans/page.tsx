@@ -55,6 +55,19 @@ function PlansContent() {
   const startPayment = (plan: RechargePlan) => {
     setSelectedPlan(plan);
     const checkoutUrl = `/checkout?mobile=${encodeURIComponent(mobile)}&operator=${encodeURIComponent(operator)}&planId=${encodeURIComponent(plan.id)}`;
+
+    // Website Android WebView ke andar ho to system/default browser launch karne ki
+    // koshish karein. Agar wrapper intent URLs handle nahi karta, fallback URL isi
+    // checkout ko current WebView mein khol dega.
+    const userAgent = navigator.userAgent;
+    const isAndroidWebView = /Android/i.test(userAgent) && (/\bwv\b/i.test(userAgent) || /Version\/4\.0/i.test(userAgent));
+    if (isAndroidWebView) {
+      const absoluteCheckoutUrl = new URL(checkoutUrl, window.location.origin);
+      const browserIntent = `intent://${absoluteCheckoutUrl.host}${absoluteCheckoutUrl.pathname}${absoluteCheckoutUrl.search}#Intent;scheme=${absoluteCheckoutUrl.protocol.slice(0, -1)};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(absoluteCheckoutUrl.toString())};end`;
+      window.location.assign(browserIntent);
+      return;
+    }
+
     const browserWindow = window.open(checkoutUrl, "_blank");
     if (browserWindow) {
       browserWindow.opener = null;
