@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Check, Clipboard, LoaderCircle, QrCode, ShieldCheck, Smartphone, X } from "lucide-react";
+import { ArrowLeft, Check, LoaderCircle, ShieldCheck, Smartphone, X } from "lucide-react";
 import type { PaymentStatusResult } from "@/payments/types";
 import { AppShell } from "@/components/AppShell";
 import { PaymentStatus } from "@/components/PaymentStatus";
@@ -17,7 +17,6 @@ export function DirectUpiStatus({ orderId }: { orderId: string }) {
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [fallbackOpen, setFallbackOpen] = useState(searchParams.get("phonepe_unavailable") === "1");
 
   const refresh = useCallback(async () => {
@@ -69,13 +68,6 @@ export function DirectUpiStatus({ orderId }: { orderId: string }) {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const copyUpiId = async () => {
-    if (!result?.payeeUpiId) return;
-    await navigator.clipboard.writeText(result.payeeUpiId);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
   };
 
   const initiateAgain = async () => {
@@ -136,18 +128,6 @@ export function DirectUpiStatus({ orderId }: { orderId: string }) {
           />
         )}
 
-        {!isRazorpayQr && (result.paymentQrImageUrl || result.qrDataUrl) && (
-          <section className="desktop-qr-card">
-            <div className="qr-heading"><QrCode /><div><b>{order.paymentMode === "razorpay_qr" ? "Razorpay QR se pay karein" : "UPI QR se pay karein"}</b><span>Apne UPI app se scan karke exact ₹{order.amount} pay karein</span></div></div>
-            <img src={result.paymentQrImageUrl || result.qrDataUrl} alt={`₹${order.amount} payment QR code`} width="240" height="240" />
-            <strong>₹{order.amount}</strong>
-          </section>
-        )}
-
-        {result.payeeUpiId && (
-          <div className="upi-copy-row"><div><span>Receiving UPI ID</span><b>{result.payeeUpiId}</b><small>{result.payeeName}</small></div><button onClick={copyUpiId}>{copied ? <Check /> : <Clipboard />} {copied ? "Copied" : "Copy UPI ID"}</button></div>
-        )}
-
         {(order.paymentMode === "direct_upi" || order.paymentMode === "razorpay_qr") && order.status !== "CONFIRMATION_SUBMITTED" && (
           <>
             {order.paymentMode === "direct_upi" && <button className="mobile-phonepe-again" onClick={() => void initiateAgain()}>PhonePe Dobara Open Karein</button>}
@@ -176,4 +156,3 @@ export function DirectUpiStatus({ orderId }: { orderId: string }) {
     </AppShell>
   );
 }
-
