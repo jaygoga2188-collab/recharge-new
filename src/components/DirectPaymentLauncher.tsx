@@ -81,12 +81,6 @@ export function DirectPaymentLauncher({
           return;
         }
 
-        const mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (!mobileDevice) {
-          router.push(`/payment/${payment.order.id}`);
-          return;
-        }
-
         const target = /Android/i.test(navigator.userAgent)
           ? payment.phonePeNativeUri
           : payment.phonePeUri;
@@ -143,4 +137,3 @@ export function DirectPaymentLauncher({
     </div>
   );
 }
-
