@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import { createInternalOrder } from "@/payments/create-internal-order";
@@ -49,4 +50,3 @@ export const razorpayQrProvider: PaymentProvider = {
     };
   },
 };
-

@@ -41,4 +41,3 @@ export function buildDirectUpiLinks(order: RechargeOrder, config: DirectUpiConfi
   const androidIntentUri = `intent://pay?${query}#Intent;scheme=phonepe;package=com.phonepe.app;S.browser_fallback_url=${encodeURIComponent(unavailableUrl)};end`;
   return { phonePeNativeUri, phonePeUri, paytmUri, genericUpiUri, androidIntentUri, returnUrl };
 }
-

@@ -73,4 +73,3 @@ export interface PaymentProvider {
   initiatePayment(input: InitiatePaymentInput): Promise<InitiatePaymentResult>;
   getPaymentStatus(orderId: string): Promise<PaymentStatusResult>;
 }
-
