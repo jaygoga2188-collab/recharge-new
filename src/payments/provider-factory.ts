@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import { directUpiProvider } from "@/payments/direct-upi/direct-upi-provider";
@@ -11,7 +12,6 @@ export function getPaymentMode(): PaymentMode {
   if (mode === "direct_upi" || mode === "phonepe_gateway" || mode === "cashfree" || mode === "razorpay_qr") return mode;
   throw new Error(`Unsupported payment mode: ${mode}`);
 }
-
 export function getPaymentProvider(): PaymentProvider {
   return getPaymentProviderForMode(getPaymentMode());
 }
@@ -28,4 +28,3 @@ export function getPaymentProviderForMode(mode: PaymentMode): PaymentProvider {
       return razorpayQrProvider;
   }
 }
-

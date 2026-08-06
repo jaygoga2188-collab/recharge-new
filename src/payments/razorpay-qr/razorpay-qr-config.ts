@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import type { DirectUpiConfig } from "@/payments/direct-upi/direct-upi-config";
@@ -10,7 +11,6 @@ function readImageUrl(imageUrl: string) {
   }
   return imageUrl;
 }
-
 export function getRazorpayQrConfig(planId?: string) {
   const isPaytm199Plan = planId === PAYTM_199_PLAN_ID;
   const defaultImageUrl = process.env.RAZORPAY_QR_IMAGE_URL?.trim() || "/payment/razorpay-qr.jpg";
@@ -25,7 +25,7 @@ export function getRazorpayQrConfig(planId?: string) {
 }
 
 /**
- * When configured, the ₹199 plan opens a genuine UPI payment intent instead
+ * When configured, the â‚¹199 plan opens a genuine UPI payment intent instead
  * of decoding the supplied QR. Empty variables deliberately keep the existing
  * fixed-QR flow working until the merchant chooses to enable it.
  */
@@ -50,4 +50,3 @@ export function getPaytm199IntentConfig(planId?: string): DirectUpiConfig | unde
     appUrl: (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, ""),
   };
 }
-
